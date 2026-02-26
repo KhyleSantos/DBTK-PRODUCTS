@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CLN STORE </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin:0; 
+            scroll-behavior: smooth;
+        }
+
+        nav { 
+            background:#180d0d; 
+            padding:15px; 
+            position:sticky; 
+            top:0; 
+        }
+
+        nav a { 
+            color:white; 
+            margin:15px; 
+            text-decoration:none; 
+            font-weight:bold;
+        }
+
+        nav a:hover { 
+            color:orange; 
+        }
+
+        section {
+            display: none;
+            padding:60px 20px;
+            min-height:100vh;
+        }
+
+        #home {
+            background:#c62727;
+            text-align:center;
+        }
+
+        #products {
+            background:rgb(86, 74, 74);
+        }
+
+        .container { 
+            display:flex; 
+            flex-wrap:wrap; 
+            justify-content:center; 
+        }
+
+        .product { 
+            border:1px solid #ccc; 
+            margin:15px; 
+            padding:15px; 
+            width:220px; 
+            text-align:center; 
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product img { 
+            width:200px; 
+            height:150px; 
+        }
+
+        button {
+            padding:8px 12px;
+            background:red;
+            border:none;
+            cursor:pointer;
+            color:white;
+            border-radius:4px;
+        }
+
+        button:hover {
+            background:white;
+        }
+
+        #product-details {
+            background:#f9f9f9;
+            text-align:center;
+        }
+
+        #about {
+            background:#eee;
+            text-align:center;
+        }
+
+        footer { 
+            background:#222; 
+            color:white; 
+            text-align:center; 
+            padding:15px; 
+        }
+        #contact{
+            text-align:center;
+        }
+
+        #contact form{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:10px;
+        }
+
+        #contact input,
+        #contact select {
+        width:250px;
+        padding:10px;
+        border-radius:6px;
+        border:1px solid #ccc;
+        }
+
+    </style>
+</head>
+
+<body>
+    <script>
+      function showPage(pageId) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById(pageId).style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+window.onload = function() {
+    showPage("home");
+};
+</script>
+
+
+<nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('products')">Products</a>
+    <a href="#" onclick="showPage('about')">About Us</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+</nav>
+    <div style="position:fixed; right:20px; top:70px; font-weight:bold; background:white; padding:8px; border-radius:5px;">
+    🛒 Cart: <span id="cart-count">0</span> |
+    Total: ₱<span id="total-price">0</span>
+    </div>
+
+<section id="home">
+    <h1>DBTK BRAND</h1>
+    <img src="IMAGE/IMAGELOGO.webp"
+     width="50%" height="50%">
+    <p>Don't Blame The Kids.</p>
+
+    <button onclick="showPage('products')">Shop Now</button>
+</section>
+
+<section id="products">
+    <h2 style="text-align:center;">Our Products</h2>
+    <div class="container">
+
+
+        <div class="product">
+            <img src="IMAGE/T-shirt1.webp">
+            <h3>GROWTH LAB TEE- BLACK</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/T-shirt2.webp">
+            <h3>DBTK HI-VOLUME TEE- BLACK</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+   
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/T-shirt3.webp">
+            <h3>CALLIGRAPHY TEE- ROYAL BLUE</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/T-shirt4.webp">
+            <h3>CALLIGRAPHY TEE- GREEN</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/T-shirt5.webp">
+            <h3>CRAFTED TEE-BLACK</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/HOODIE6.webp">
+            <h3>PATCH ELEMENTARY HOODIE- DARK GREEN </h3>
+            <p style="font-weight:bold;">₱3,300.00</p>
+            <button onclick="addToCart(3,300)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/HOODIE7.webp">
+            <h3>D STRIKE ZIP UP HOODIE BLACK</h3>
+            <p style="font-weight:bold;">₱3,300.00</p>
+            <button onclick="addToCart(3,300)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/HOODIE8.webp">
+            <h3>CIPHER TONAL HOODIE - WASHED ORANGE</h3>
+            <p style="font-weight:bold;">₱3,300.00</p>
+            <button onclick="addToCart(3,300)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/HOODIE9.webp">
+            <h3>AE86 HOODIE - BLACK/ WHITE</h3>
+            <p style="font-weight:bold;">₱3,300.00</p>
+            <button onclick="addToCart(3,300)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/HOODIE10.webp">
+            <h3>CIPHER TONAL HOODIE - WASHED ORANGE</h3>
+            <p style="font-weight:bold;">₱3,300.00</p>
+            <button onclick="addToCart(3,300)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/CAP11.webp">
+            <h3>CALLIGRAPHY PILLBOX CAP- BLACK / GRAY</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/CAP12.webp">
+            <h3>CALLIGRAPHY PILLBOX CAP- CREAM / BROWN</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/CAP13.webp">
+            <h3>LETTERING PLAID CAP - BROWN / BLACK</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/CAP14.webp">
+            <h3>ITALIC CALLIGRAPHY PILLBOX CAP- LEOPARD PRINT</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/CAP15.webp">
+            <h3>TOM CLUTCH HEAD BUST CURVE SNAPBACK</h3>
+            <p style="font-weight:bold;">₱1,200.00</p>
+            <button onclick="addToCart(1,200)">Add to Cart</button> 
+
+        </div>
+
+    </div>
+</section>
+
+<section id="product-details">
+    <h2>Product Details</h2>
+    <img src="IMAGE/IMAGELOGO.webp">
+    <h3>Don't Blame The Kids </h3>
+    <p>DBTK premium streetwear, tees, hoodies, and accessories crafted with bold design and exceptional quality.</p>
+    <button onclick="showPage('products')">Back to Products</button>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="text-align: left;">DBTK delivers bold, premium streetwear pieces designed to elevate your everyday style and mindset. <br><br>
+
+ounded on the belief that “Don't Blame The Kids” is more than a phrase, DBTK was created for dream chasers who move with purpose and confidence. <br>
+In a world of fast-changing trends, we create pieces rooted in authenticity, creativity, and street culture. <br><br>
+
+
+DBTK is built for those who hustle hard and stay true to their vision. <br>
+We design statement tees, hoodies, and everyday essentials that reflect passion and perseverance. <br>
+Style should not just be worn it should represent who you are. <br><br>
+
+Our focus is simple: <br>
+Bold design, premium quality, and meaningful expression  thoughtfully crafted pieces that inspire confidence on and off the streets. <br><br>
+
+DBTK represents ambition, resilience, and the mindset to never settle. <br><br>
+
+Our core values:<br><br>
+
+Authenticity  – Stay real to your roots and your grind.<br>
+Passion       – Create with heart and purpose.<br>
+Resilience    – Never break, never quit.<br><br>
+
+More than streetwear, DBTK represents ambition, resilience, and self-expression. 
+It is a reminder that what you wear reflects your grind and how you represent it matters.<br><br>
+
+DBTK — Don't Blame The Kids.</p>
+ <p>.
+ </section Your satisfaction is our priority, delivering a seamless and reliable shopping experience every time.  > 
+
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>We would love to hear from you. Share your thoughts, inquiries, or feedback about DBTK products and experience.</p>
+<h2 style="text-align:center"></h2>
+    <form>
+         
+        
+        <input type="text" name="Nameinput" placeholder=" Name" ><br>
+
+        <input type="email" name="PasswordInput" placeholder="Email" ><br>
+        <input type="Phone" name="phoneInput" placeholder="Phone"><br>
+        <input type="submit" value="Register"><br>
+
+        <select>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+        </select>
+    </form>
+
+    <p style="margin-top:20px;">
+        📧 Email: <DBTKgmail class="com"></DBTKgmail> <br>
+        📞 Phone: +1 564 890 678 <br>
+        📍 Address:  Mabalact City
+    </p>
+</section>
+
+<footer>
+    © 2026 DBTK STORE | 
+</footer>
+<script>
+function showPage(pageId) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById(pageId).style.display = "block";
+}
+
+window.onload = function() {
+    showPage("home");
+};
+</script>
+  <script>
+let count = 0;
+let total = 0;
+
+function addToCart(price) {
+    count++;
+    total += price;
+
+    document.getElementById("cart-count").innerText = count;
+    document.getElementById("total-price").innerText =
+        total.toLocaleString();
+}
+</script>
+
+</body> 
+</html
